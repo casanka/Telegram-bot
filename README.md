@@ -43,6 +43,12 @@ docker compose up -d --build
 | **Oracle Cloud Always Free** | бесплатно | Бесплатный VPS навсегда, но регистрация требует карту и иногда капризна. |
 | **Railway / Fly.io** | от ~5 $/мес | Деплой из GitHub в пару кликов, но для SQLite нужен подключённый volume. |
 
+### SillyDev (или любая панель Pterodactyl)
+1. Создай сервер с яйцом **Python** (версия 3.10+).
+2. В **Files** загрузи и распакуй архив с `main.py`, `requirements.txt`, `bot/` и `.env`.
+3. В **Startup** поставь файл запуска `main.py` (и файл зависимостей `requirements.txt`, если такое поле есть).
+4. **Console** → Start. В логе должно появиться `Start polling`.
+
 ### На VPS (Ubuntu) через systemd
 ```bash
 sudo apt update && sudo apt install -y python3-venv git
