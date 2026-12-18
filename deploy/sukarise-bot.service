@@ -1,0 +1,16 @@
+# systemd-сервис: бот стартует сам после перезагрузки сервера и поднимается после падения.
+# Установка: sudo cp deploy/sukarise-bot.service /etc/systemd/system/
+#            sudo systemctl daemon-reload && sudo systemctl enable --now sukarise-bot
+[Unit]
+Description=SukaRise testers application bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/sukarise-bot
+ExecStart=/opt/sukarise-bot/.venv/bin/python -m bot
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
