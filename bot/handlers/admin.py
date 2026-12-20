@@ -4,7 +4,7 @@ from aiogram import Bot, Router
 from aiogram.enums import ChatMemberStatus
 from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command
-from aiogram.types import CallbackQuery, Message
+from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
 from ..config import Config
 from ..db import ACCEPTED, REJECTED, Database
@@ -16,7 +16,7 @@ log = logging.getLogger(__name__)
 router = Router(name="admin")
 
 USER_NOTIFY = {
-    ACCEPTED: "🎉 Твоя заявка #{id} в тестеры SukaRise <b>принята</b>!\nСкоро с тобой свяжутся для дальнейших инструкций.",
+    ACCEPTED: "🎉 Твоя заявка #{id} в тестеры SukaRise <b>принята</b>!\nДобро пожаловать в команду!",
     REJECTED: "К сожалению, твоя заявка #{id} в тестеры SukaRise <b>отклонена</b>. Спасибо за интерес к проекту!",
 }
 
@@ -52,7 +52,14 @@ async def on_review(call: CallbackQuery, callback_data: Review, bot: Bot, db: Da
 
     notified = True
     try:
-        await bot.send_message(app.user_id, USER_NOTIFY[status].format(id=app.id))
+        text = USER_NOTIFY[status].format(id=app.id)
+        markup = None
+        if status == ACCEPTED and config.invite_link:
+            text += f"\n\nВступай в группу тестеров: {config.invite_link}"
+            markup = InlineKeyboardMarkup(
+                inline_keyboard=[[InlineKeyboardButton(text="👥 Вступить в группу тестеров", url=config.invite_link)]]
+            )
+        await bot.send_message(app.user_id, text, reply_markup=markup)
     except TelegramAPIError:
         notified = False
         log.warning("Не удалось уведомить пользователя %s о заявке #%s", app.user_id, app.id)

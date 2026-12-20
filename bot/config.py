@@ -22,6 +22,7 @@ class Config:
     group_id: int | None
     topic_id: int | None
     db_path: str
+    invite_link: str | None = None
 
 
 def load_config() -> Config:
@@ -33,4 +34,5 @@ def load_config() -> Config:
         group_id=_optional_int("GROUP_ID"),
         topic_id=_optional_int("TOPIC_ID"),
         db_path=os.getenv("DB_PATH", "data/applications.db").strip() or "data/applications.db",
+        invite_link=os.getenv("TESTERS_INVITE_LINK", "").strip() or None,
     )
